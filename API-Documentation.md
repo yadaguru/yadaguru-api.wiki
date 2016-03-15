@@ -30,6 +30,7 @@ _Role access: user_
 Response:
 ```json
 [{"school": "School name",
+  "due_date": "2017-02-01",
   "reminder_groups": [{
     "timeframe": "Named timeframe (e.g. 'To Do Immediately', 'By 2/1/2017'",
     "due_date": "2017-02-01 (a hard date, needed for sorting)",

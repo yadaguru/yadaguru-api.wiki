@@ -80,9 +80,11 @@
 ```
 
 ##tests
+(table representing SAT and ACT Tests)
 ```
   id                 SERIAL  PRIMARY KEY  NOT NULL
   name               TEXT                 NOT NULL
+  type               TEXT                 NOT NULL
   registration_date  DATE                 NOT NULL
   test_date          DATE                 NOT NULL
 ```

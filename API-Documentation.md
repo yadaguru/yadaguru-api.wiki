@@ -29,14 +29,16 @@ _Role access: user_
 
 Response:
 ```json
-[{
-  "timeframe": "Named timeframe (e.g. 'To Do Immediately', 'By 2/1/2017'",
-  "due_date": "2017-02-01 (a hard date, needed for sorting)",
-  "reminders": [{
-    "id": "1",
-    "name": "Name of reminder",
-    "message": "Short reminder message",
-    "detail": "Detailed reminder message"
+[{"school": "School name",
+  "reminder_groups": [{
+    "timeframe": "Named timeframe (e.g. 'To Do Immediately', 'By 2/1/2017'",
+    "due_date": "2017-02-01 (a hard date, needed for sorting)",
+    "reminders": [{
+      "id": "1",
+      "name": "Name of reminder",
+      "message": "Short reminder message",
+      "detail": "Detailed reminder message"
+    }]
   }]
 }]
 ```

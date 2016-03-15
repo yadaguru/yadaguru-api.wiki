@@ -76,7 +76,7 @@ Response - an array of all school objects:
   "is_active": "true"
 }]
 ```
-###POST
+### POST
 
 `POST /api/users/{user_id}/schools`
 
@@ -103,7 +103,7 @@ Response data - an array of school objects:
 }]
 ```
 
-###PUT
+### PUT
 
 `PUT /api/users/{user_id}/schools/{school_id}`
 
@@ -133,7 +133,7 @@ Request data:
 }
 ```
 
-###DELETE
+### DELETE
 
 `DELETE /api/users/{user_id}/schools/{school_id}`
 
@@ -141,9 +141,9 @@ Deletes a school for a user.
 
 _Role access: user_
 
-##Users
+## Users
 
-###POST
+### POST
 
 `POST /api/users/`
 
@@ -162,7 +162,7 @@ Response data (the new user ID):
 [{"id": "1"}]
 ```
 
-###PUT
+### PUT
 
 _Role access: user_
 
@@ -182,7 +182,7 @@ Request data:
 
 *NOTE:* submitting this request with no data will generate a new confirm code, which is sent to the user's phone number.
 
-###DELETE
+### DELETE
 
 `DELETE /api/users/{user_id}`
 
@@ -192,7 +192,7 @@ Deletes a user.
 
 ##Content Items
 
-###Get
+### Get
 `/api/content-items/{item_name}/`
 
 Gets a specific content item.

@@ -78,3 +78,11 @@
   name     TEXT                 NOT NULL
   content  TEXT                 NULL
 ```
+
+##tests
+```
+  id                 SERIAL  PRIMARY KEY  NOT NULL
+  name               TEXT                 NOT NULL
+  registration_date  DATE                 NOT NULL
+  test_date          DATE                 NOT NULL
+```

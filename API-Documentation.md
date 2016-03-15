@@ -21,7 +21,7 @@ Response:
 }]
 ```
 
-`GET /api/reminders/{user_id}/schools/{school_id}/`
+`GET /api/users/{user_id}reminders/schools/{school_id}/`
 
 Gets all reminders for a user, for a specific school.
 
@@ -38,6 +38,23 @@ Response:
     "message": "Short reminder message",
     "detail": "Detailed reminder message"
   }]
+}]
+```
+
+`GET /api/users/{user_id}/reminders/{reminder_id}/`
+
+Gets a single reminder for a user.
+
+_Role access: user_
+
+Response:
+```json
+[{
+  "id": "1",
+  "timeframe": "Named timeframe (e.g. 'To Do Immediately', 'By 2/1/2017'",
+  "name": "Name of reminder",
+  "message": "Short reminder message",
+  "detail": "Detailed reminder message"
 }]
 ```
 

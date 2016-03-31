@@ -80,10 +80,17 @@
 ```
 
 ##tests
-(table representing SAT and ACT Tests)
 ```
-  id                 SERIAL  PRIMARY KEY  NOT NULL
-  type               TEXT                 NOT NULL
-  registration_date  DATE                 NOT NULL
-  test_date          DATE                 NOT NULL
+  id       SERIAL  PRIMARY KEY  NOT NULL
+  type     TEXT                 NOT NULL
+  message  TEXT                 NOT NULL
+  detail   TEXT                 NOT NULL
+```
+
+##test_dates
+```
+  id                 SERIAL  PRIMARY KEY            NOT NULL
+  test_id            INT     REFERENCES tests (id)  NOT NULL
+  registration_date  DATE                           NOT NULL
+  admin_date         DATE                           NOT NULL
 ```

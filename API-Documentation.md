@@ -17,6 +17,8 @@ Response:
     "name": "Name of reminder",
     "message": "Short reminder message",
     "detail": "Detailed reminder message"
+    "lateMessage": "Short late reminder message",
+    "lateDetail": "Detailed late reminder message"
   }]
 }]
 ```
@@ -39,6 +41,8 @@ Response:
       "name": "Name of reminder",
       "message": "Short reminder message",
       "detail": "Detailed reminder message"
+      "lateMessage": "Short late reminder message",
+      "lateDetail": "Detailed late reminder message"
     }]
   }]
 }]
@@ -58,6 +62,8 @@ Response:
   "name": "Name of reminder",
   "message": "Short reminder message",
   "detail": "Detailed reminder message"
+  "lateMessage": "Short late reminder message",
+  "lateDetail": "Detailed late reminder message"
 }]
 ```
 
@@ -75,8 +81,8 @@ Response - an array of all school objects:
 [{
   "id": "1",
   "name": "Name of School",
-  "due_date": "2017-02-01",
-  "is_active": "true"
+  "dueDate": "2017-02-01",
+  "isActive": "true"
 }]
 ```
 ### POST
@@ -91,8 +97,8 @@ Request data:
 ```json
 {
   "name": "Name of School",
-  "due_date": "2017-02-01",
-  "is_active": "true"
+  "dueDate": "2017-02-01",
+  "isActive": "true"
 }
 ```
 
@@ -101,8 +107,8 @@ Response data - an array of school objects:
 [{
   "id": "1",
   "name": "Name of School",
-  "due_date": "2017-02-01",
-  "is_active": "true"
+  "dueDate": "2017-02-01",
+  "isActive": "true"
 }]
 ```
 
@@ -118,8 +124,8 @@ Request data:
 ```json
 {
   "name": "Name of School",
-  "due_date": "2017-02-01",
-  "is_active": "false"
+  "dueDate": "2017-02-01",
+  "isActive": "false"
 }
 ```
 
@@ -131,8 +137,8 @@ Request data:
 ```json
 {
   "name": "Name of School",
-  "due_date": "2017-02-01",
-  "is_active": "false"
+  "dueDate": "2017-02-01",
+  "isActive": "false"
 }
 ```
 
@@ -226,8 +232,8 @@ Response data - an array of all base reminders:
   "name": "Name of reminder",
   "message": "Short reminder message",
   "detail": "Detailed reminder message",
-  "late_message": "Short overdue reminder message",
-  "late_detail": "Short overdue reminder detail",
+  "lateMessage": "Short overdue reminder message",
+  "lateDetail": "Short overdue reminder detail",
   "timeframes": ["30", "60 (an array of timeframe ids"],
   "category": "The category id for the reminder",  
 }]
@@ -246,8 +252,8 @@ Response data - an array of a single base reminder:
   "name": "Name of reminder",
   "message": "Short reminder message",
   "detail": "Detailed reminder message",
-  "late_message": "Short overdue reminder message",
-  "late_detail": "Short overdue reminder detail",
+  "lateMessage": "Short overdue reminder message",
+  "lateDetail": "Short overdue reminder detail",
   "timeframes": ["30", "60 (an array of timeframe ids"],
   "category": "The category id for the reminder",  
 }]
@@ -267,8 +273,8 @@ Request data:
   "name": "Name of reminder",
   "message": "Short reminder message",
   "detail": "Detailed reminder message",
-  "late_message": "Short overdue reminder message",
-  "late_detail": "Short overdue reminder detail",
+  "lateMessage": "Short overdue reminder message",
+  "lateDetail": "Short overdue reminder detail",
   "timeframes": ["30", "60 (an array of timeframe ids"],
   "category": "The category id for the reminder",  
 }
@@ -281,8 +287,8 @@ Response data - an array of all base reminders:
   "name": "Name of reminder",
   "message": "Short reminder message",
   "detail": "Detailed reminder message",
-  "late_message": "Short overdue reminder message",
-  "late_detail": "Short overdue reminder detail",
+  "lateMessage": "Short overdue reminder message",
+  "lateDetail": "Short overdue reminder detail",
   "timeframes": ["30", "60 (an array of timeframe ids"],
   "category": "The category id for the reminder",  
 }]
@@ -302,8 +308,8 @@ Request data:
   "name": "Name of reminder",
   "message": "Short reminder message",
   "detail": "Detailed reminder message",
-  "late_message": "Short overdue reminder message",
-  "late_detail": "Short overdue reminder detail",
+  "lateMessage": "Short overdue reminder message",
+  "lateDetail": "Short overdue reminder detail",
   "timeframes": ["30", "60 (an array of timeframe ids"],
   "category": "The category id for the reminder",  
 }
@@ -316,8 +322,8 @@ Response data - an array of all base reminders:
   "name": "Name of reminder",
   "message": "Short reminder message",
   "detail": "Detailed reminder message",
-  "late_message": "Short overdue reminder message",
-  "late_detail": "Short overdue reminder detail",
+  "lateMessage": "Short overdue reminder message",
+  "lateDetail": "Short overdue reminder detail",
   "timeframes": ["30", "60 (an array of timeframe ids"],
   "category": "The category id for the reminder",  
 }]
@@ -338,8 +344,8 @@ Response data - an array of all base reminders:
   "name": "Name of reminder",
   "message": "Short reminder message",
   "detail": "Detailed reminder message",
-  "late_message": "Short overdue reminder message",
-  "late_detail": "Short overdue reminder detail",
+  "lateMessage": "Short overdue reminder message",
+  "lateDetail": "Short overdue reminder detail",
   "timeframes": ["30", "60 (an array of timeframe ids"],
   "category": "The category id for the reminder",  
 }]
@@ -452,6 +458,7 @@ Response data - an array of all timeframes:
 [{
   "id": "1",
   "name": "30 Days Before",
+  "type": "relative",
   "formula": "30"
 }]
 ```
@@ -467,6 +474,7 @@ Response data - an array of a single timeframe:
 [{
   "id": "1",
   "name": "30 Days Before",
+  "type": "relative",
   "formula": "30"
 }]
 ```
@@ -483,6 +491,7 @@ Request data:
 ```json
 {
   "name": "30 Days Before",
+  "type": "relative",
   "formula": "30"
 }
 ```
@@ -492,6 +501,7 @@ Response data - an array of all timeframes:
 [{
   "id": "1",
   "name": "30 Days Before",
+  "type": "relative",
   "formula": "30"
 }]
 ```
@@ -508,6 +518,7 @@ Request data:
 ```json
 {
   "name": "30 Days Before",
+  "type": "relative",
   "formula": "30"
 }
 ```
@@ -517,6 +528,7 @@ Response data - an array of all timeframes:
 [{
   "id": "1",
   "name": "30 Days Before",
+  "type": "relative",
   "formula": "30"
 }]
 ```
@@ -532,6 +544,7 @@ Response data - an array of all timeframes:
 [{
   "id": "1",
   "name": "30 Days Before",
+  "type": "relative",
   "formula": "30"
 }]
 ```
@@ -551,8 +564,8 @@ Response data - an array of all tests:
 [{
   "id": "1",
   "type": "SAT",
-  "registration_date": "2016-01-01",
-  "test_date": "2016-01-01"
+  "message": "Test message",
+  "detail": "Test detail"
 }]
 ```
 
@@ -567,14 +580,14 @@ Response data - an array of a single test:
 [{
   "id": "1",
   "type": "SAT",
-  "registration_date": "2016-01-01",
-  "test_date": "2016-01-01"
+  "message": "Test message",
+  "detail": "Test detail"
 }]
 ```
 
 ### POST
 
-`POST /api/tests`
+`POST /api/tests/`
 
 Creates a new test.
 
@@ -584,8 +597,8 @@ Request data:
 ```json
 {
   "type": "SAT",
-  "registration_date": "2016-01-01",
-  "test_date": "2016-01-01"
+  "message": "Test message",
+  "detail": "Test detail"
 }
 ```
 
@@ -594,8 +607,8 @@ Response data - an array of all tests:
 [{
   "id": "1",
   "type": "SAT",
-  "registration_date": "2016-01-01",
-  "test_date": "2016-01-01"
+  "message": "Test message",
+  "detail": "Test detail"
 }]
 ```
 
@@ -610,9 +623,9 @@ _Role access: admin_
 Request data:
 ```json
 {
-  "type": "SAT",
-  "registration_date": "2016-01-01",
-  "test_date": "2016-01-01"
+  "test": "testID",
+  "message": "Test message",
+  "detail": "Test detail"
 }
 ```
 
@@ -621,7 +634,7 @@ Response data - an array of all tests:
 [{
   "id": "1",
   "type": "SAT",
-  "registration_date": "2016-01-01",
+  "message": "Test message",
   "test_date": "2016-01-01"
 }]
 ```
@@ -637,7 +650,113 @@ Response data - an array of all tests:
 [{
   "id": "1",
   "type": "SAT",
-  "registration_date": "2016-01-01",
+  "message": "Test message",
+  "detail": "Test detail"
+}]
+```
+
+## Test Dates
+
+### GET
+
+`GET /api/test-dates/`
+
+Gets all test dates
+
+_Role access: admin_
+
+Response data - an array of all test dates:
+```json
+[{
+  "id": "1",
+  "test": "test ID",
+  "registrationDate": "2016-01-01",
+  "adminDate": "2016-01-01"
+}]
+```
+
+`GET /api/test-dates/{id}`
+
+Gets one test
+
+_Role access: admin_
+
+Response data - an array of a single test:
+```json
+[{
+  "id": "1",
+  "test": "test ID",
+  "registrationDate": "2016-01-01",
+  "adminDate": "2016-01-01"
+}]
+```
+
+### POST
+
+`POST /api/test-dates/`
+
+Creates a new test.
+
+_Role access: admin_
+
+Request data:
+```json
+{
+  "test": "test ID",
+  "registrationDate": "2016-01-01",
+  "adminDate": "2016-01-01"
+}
+```
+
+Response data - an array of all test dates:
+```json
+[{
+  "id": "1",
+  "test": "test ID",
+  "registrationDate": "2016-01-01",
+  "adminDate": "2016-01-01"
+}]
+```
+
+### PUT
+
+`PUT /api/test-dates/{id}`
+
+Updates a single test
+
+_Role access: admin_
+
+Request data:
+```json
+{
+  "test": "testID",
+  "registrationDate": "2016-01-01",
+  "adminDate": "2016-01-01"
+}
+```
+
+Response data - an array of all test dates:
+```json
+[{
+  "id": "1",
+  "test": "test ID",
+  "registrationDate": "2016-01-01",
   "test_date": "2016-01-01"
+}]
+```
+
+### DELETE
+
+`DELETE /api/test-dates/{id}`
+
+Deletes a single test
+
+Response data - an array of all test dates:
+```json
+[{
+  "id": "1",
+  "test": "test ID",
+  "registrationDate": "2016-01-01",
+  "adminDate": "2016-01-01"
 }]
 ```

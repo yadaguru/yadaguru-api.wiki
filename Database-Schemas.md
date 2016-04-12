@@ -60,9 +60,9 @@
   formula  TEXT                 NULL **
 ```
 * - type of timeframe, must be 'now', 'absolute', or 'relative'.
+
 ** - For type 'absolute,' must be a valid ISO-8601 date string. For type 'relative,', must be a positive 
 integer or 0. For 'now', value can be null.
-
 
 ##BaseReminderTimeframe 
 (pivot to facilitate many-to-many relationship of reminders and timeframes

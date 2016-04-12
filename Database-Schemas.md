@@ -1,77 +1,78 @@
-##users
+##Users
 ```
-  id            SERIAL PRIMARY KEY  NOT NULL,
-  phone_number  CHAR(10)            NULL
-  confirm_code  CHAR(6)             NULL
-  personal_code CHAR(6)             NULL
-  sponsor_code  TEXT                NULL
+  id                  SERIAL     PRIMARY KEY  NOT NULL
+  phoneNumber         CHAR(10)                NULL
+  confirmCode         CHAR(6)                 NULL
+  confirmCodeExpires  TIMESTAMP               NULL
+  sponsorCode         TEXT                    NULL
 ```
 
-##schools
+##Schools
 ```
   id        SERIAL PRIMARY KEY             NOT NULL
-  user_id   INT    REFERENCES users (id)   NOT NULL
+  userId    INT    REFERENCES Users (id)   NOT NULL
   name      TEXT                           NOT NULL
-  due_date  DATE                           NOT NULL
-  is_active BOOLEAN                        NOT NULL DEFAULT TRUE
+  dueDate   DATE                           NOT NULL
+  isActive  BOOLEAN                        NOT NULL DEFAULT TRUE
 ```
 
-##reminders 
+##Reminders 
 (user's generated reminders)
 ```
-  id            SERIAL  PRIMARY KEY              NOT NULL
-  school_id     INT     REFERENCES schools (id)  NOT NULL
-  user_id       INT     REFERENCES users (id)    NOT NULL
-  timeframe     TEXT                             NOT NULL  *
-  due_date      DATE                             NOT NULL  **
-  name          TEXT                             NOT NULL
-  message       TEXT                             NOT NULL
-  detail        TEXT                             NOT NULL
-  late_message  TEXT                             NOT NULL  ***
-  late_detail   TEXT                             NOT NULL  ***
+  id           SERIAL  PRIMARY KEY              NOT NULL
+  schoolId     INT     REFERENCES Schools (id)  NOT NULL
+  userId       INT     REFERENCES Users (id)    NOT NULL
+  timeframe    TEXT                             NOT NULL  *
+  dueDate      DATE                             NOT NULL  **
+  name         TEXT                             NOT NULL
+  message      TEXT                             NOT NULL
+  detail       TEXT                             NOT NULL
+  lateMessage  TEXT                             NOT NULL
+  lateDetail   TEXT                             NOT NULL
 ```
 * - The display text for the timeframe (To do immediately, By 2/1/2017)
 
 ** - A hard date, needed for sorting.
 
-*** - not sure if `late_message` and `late_detail` are still needed. 
-
-##base_reminders 
+##BaseReminders 
 (the template for generating reminders)
 ```
-  id            SERIAL  PRIMARY KEY                 NOT NULL
-  name          TEXT                                NOT NULL
-  category      INT     REFERENCES categories (id)
-  message       TEXT                                NOT NULL
-  detail        TEXT                                NOT NULL
-  late_message  TEXT                                NOT NULL  **
-  late_detail   TEXT                                NOT NULL  **
+  id           SERIAL  PRIMARY KEY                 NOT NULL
+  name         TEXT                                NOT NULL
+  categoryId   INT     REFERENCES categories (id)  NOT NULL
+  message      TEXT                                NOT NULL
+  detail       TEXT                                NOT NULL
+  lateMessage  TEXT                                NULL
+  lateDetail   TEXT                                NULL
 ```
 
-##categories
+##Categories
 ```
   id    SERIAL  PRIMARY KEY  NOT NULL
   name  TEXT                 NOT NULL
 ```
 
-##timeframes
+##Timeframes
 ```
   id       SERIAL  PRIMARY KEY  NOT NULL
   name     TEXT                 NOT NULL
-  formula  INT                  NOT NULL *
+  type     TEXT                 NOT NULL *
+  formula  TEXT                 NULL **
 ```
-* - formula used to generate dates. Typically an integer of days before the due date (90, 60, etc.)
+* - type of timeframe, must be 'now', 'absolute', or 'relative'.
+** - For type 'absolute,' must be a valid ISO-8601 date string. For type 'relative,', must be a positive 
+integer or 0. For 'now', value can be null.
 
 
-##base_reminders_timeframes 
+##BaseReminderTimeframe 
 (pivot to facilitate many-to-many relationship of reminders and timeframes
 ```
-  id                SERIAL  PRIMARY KEY                     NOT NULL
-  timeframe_id      INT     REFERENCES timeframes (id)      NOT NULL
-  base_reminder_id  INT     REFERENCES base_reminders (id)  NOT NULL
+  id               SERIAL  PRIMARY KEY                     NOT NULL
+  timeframeId      INT     REFERENCES Timeframes (id)      NOT NULL
+  baseReminderId   INT     REFERENCES BaseReminders (id)   NOT NULL
 ```
 
-##content_items
+##ContentItems
 (table to store misc. content items, FAQ page, privacy policy, etc.)
 ```
   id       SERIAL  PRIMARY KEY  NOT NULL
@@ -79,7 +80,7 @@
   content  TEXT                 NULL
 ```
 
-##tests
+##Tests
 ```
   id       SERIAL  PRIMARY KEY  NOT NULL
   type     TEXT                 NOT NULL
@@ -87,10 +88,10 @@
   detail   TEXT                 NOT NULL
 ```
 
-##test_dates
+##TestDates
 ```
   id                 SERIAL  PRIMARY KEY            NOT NULL
-  test_id            INT     REFERENCES tests (id)  NOT NULL
-  registration_date  DATE                           NOT NULL
-  admin_date         DATE                           NOT NULL
+  testId             INT     REFERENCES Tests (id)  NOT NULL
+  registrationDate   DATE                           NOT NULL
+  adminDate          DATE                           NOT NULL
 ```

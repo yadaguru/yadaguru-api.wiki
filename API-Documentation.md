@@ -1,9 +1,11 @@
 ## Reminders
 ### GET
 
-`GET /api/users/{user_id}/reminders`
+`GET /api/reminders`
 
 Gets all generated reminders for a specific user.
+
+The user is identified based on the security token.
 
 _Role access: user_
 
@@ -23,7 +25,7 @@ Response:
 }]
 ```
 
-`GET /api/users/{user_id}/reminders/schools/{school_id}/`
+`GET /api/reminders/schools/{school_id}/`
 
 Gets all reminders for a user, for a specific school.
 
@@ -48,7 +50,7 @@ Response:
 }]
 ```
 
-`GET /api/users/{user_id}/reminders/{reminder_id}/`
+`GET /api/reminders/{reminder_id}/`
 
 Gets a single reminder for a user.
 

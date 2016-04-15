@@ -145,7 +145,7 @@ Request data:
   "isActive": "false"
 },
 {
-  ...
+  "..."
 }]
 ```
 

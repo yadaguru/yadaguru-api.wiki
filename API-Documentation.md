@@ -139,14 +139,16 @@ Updates all schools for the logged in user.
 
 Request data:
 ```json
-[{
-  "name": "Name of School",
-  "dueDate": "2017-02-01",
-  "isActive": "false"
-},
 {
-  "..."
-}]
+  schools: [{
+      "name": "Name of School",
+      "dueDate": "2017-02-01",
+      "isActive": "false"
+    },
+    {
+      "..."
+    }]
+}
 ```
 
 ### DELETE

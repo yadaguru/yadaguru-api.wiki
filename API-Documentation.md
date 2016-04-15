@@ -18,7 +18,7 @@ Response:
     "id": "1",
     "name": "Name of reminder",
     "message": "Short reminder message",
-    "detail": "Detailed reminder message"
+    "detail": "Detailed reminder message",
     "lateMessage": "Short late reminder message",
     "lateDetail": "Detailed late reminder message"
   }]
@@ -42,7 +42,7 @@ Response:
       "id": "1",
       "name": "Name of reminder",
       "message": "Short reminder message",
-      "detail": "Detailed reminder message"
+      "detail": "Detailed reminder message",
       "lateMessage": "Short late reminder message",
       "lateDetail": "Detailed late reminder message"
     }]
@@ -63,7 +63,7 @@ Response:
   "timeframe": "Named timeframe (e.g. 'To Do Immediately', 'By 2/1/2017'",
   "name": "Name of reminder",
   "message": "Short reminder message",
-  "detail": "Detailed reminder message"
+  "detail": "Detailed reminder message",
   "lateMessage": "Short late reminder message",
   "lateDetail": "Detailed late reminder message"
 }]

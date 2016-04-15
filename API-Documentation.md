@@ -72,9 +72,9 @@ Response:
 ## Schools
 ### GET
 
-`GET /api/users/{user_id}/schools`
+`GET /api/schools`
 
-Gets all of a user's schools.
+Gets all of the logged in user's schools.
 
 _Role access: user_
 
@@ -82,6 +82,7 @@ Response - an array of all school objects:
 ```json
 [{
   "id": "1",
+  "userId": "1",
   "name": "Name of School",
   "dueDate": "2017-02-01",
   "isActive": "true"
@@ -89,11 +90,11 @@ Response - an array of all school objects:
 ```
 ### POST
 
-`POST /api/users/{user_id}/schools`
+`POST /api/schools`
 
 _Role access: user_
 
-Adds a school for a user.
+Adds a school for the logged in user.
 
 Request data:
 ```json
@@ -107,7 +108,8 @@ Request data:
 Response data - an array of school objects:
 ```json
 [{
-  "id": "1",
+  "id" : "1",
+  "userId" : "1",
   "name": "Name of School",
   "dueDate": "2017-02-01",
   "isActive": "true"
@@ -116,9 +118,9 @@ Response data - an array of school objects:
 
 ### PUT
 
-`PUT /api/users/{user_id}/schools/{school_id}`
+`PUT /api/schools/{school_id}`
 
-Updates a school for a user.
+Updates a school for the logged in user.
 
 _Role access: user_
 
@@ -131,9 +133,9 @@ Request data:
 }
 ```
 
-`PUT /api/users/{user_id}/schools/`
+`PUT /api/schools/`
 
-Updates all schools for a user.
+Updates all schools for the logged in user.
 
 Request data:
 ```json
@@ -146,9 +148,9 @@ Request data:
 
 ### DELETE
 
-`DELETE /api/users/{user_id}/schools/{school_id}`
+`DELETE /api/schools/{school_id}`
 
-Deletes a school for a user.
+Deletes a school for the logged in user.
 
 _Role access: user_
 

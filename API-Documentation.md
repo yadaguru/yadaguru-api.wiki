@@ -141,6 +141,7 @@ Request data:
 ```json
 {
   "schools" : [{
+      "id" : "1",
       "name": "Name of School",
       "dueDate": "2017-02-01",
       "isActive": "false"

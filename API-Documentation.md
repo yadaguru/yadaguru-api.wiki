@@ -175,12 +175,14 @@ Request data:
 {
   "phone_number": "1234567890"
 }
+```
 
 Response data (the new user ID):
 ```json
 {[
   { "id": "1"}
 ]}
+```
 
 ### PUT
 

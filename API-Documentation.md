@@ -178,8 +178,9 @@ Request data:
 
 Response data (the new user ID):
 ```json
-[{"id": "1"}]
-```
+{[
+  { "id": "1"}
+]}
 
 ### PUT
 

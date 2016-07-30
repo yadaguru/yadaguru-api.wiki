@@ -28,4 +28,4 @@ var schema = {
  * `schema.fieldName.rules.validator` - A string representing a validator to run for this rule(see below for available validators).
  * `schema.fieldName.rules.options` - A value to be passed into the validator
  * `schema.fieldName.rules.message` - A message to be return in the error object if validation fails.
- * `schema.fieldName.sanitizers - An array of strings, representing sanitizers to run for this field
+ * `schema.fieldName.sanitizers` - An array of strings, representing sanitizers to run for this field

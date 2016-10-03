@@ -65,7 +65,7 @@ Response:
 [{
   "id": "1",
   "dueDate": "2017-02-01",
-  "timeframe": "14 Days"
+  "timeframe": "14 Days",
   "name": "Name of reminder",
   "message": "Short reminder message",
   "detail": "Detailed reminder message",
